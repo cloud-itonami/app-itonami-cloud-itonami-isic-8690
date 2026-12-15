@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-8690
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.alliedhealthencounter.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-8690")
+  (:iri-base "https://itonami.cloud/ns/allied-health-encounter#")
+
+  (class :allied-health-encounter/EncounterIntake
+    (:extends [:kotoba/Resource])
+    (:implements [:allied-health-encounter/DomainGovernedArtifact])
+    (:primary-key :allied-health-encounter/entityId)
+    (:required [:allied-health-encounter/entityId :allied-health-encounter/patientRef :allied-health-encounter/intakeTimestamp :allied-health-encounter/chiefComplaint :allied-health-encounter/triageLevel :allied-health-encounter/consentObtained])
+    (:invariant "Every allied-health service delivery must pass through a governor check before any treatment session is authorized.")
+    (:meaning "governor"))
+
+  (class :allied-health-encounter/PractitionerCredential
+    (:extends [:kotoba/Resource])
+    (:implements [:allied-health-encounter/DomainGovernedArtifact])
+    (:primary-key :allied-health-encounter/entityId)
+    (:required [:allied-health-encounter/entityId :allied-health-encounter/practitionerName :allied-health-encounter/licenseNumber :allied-health-encounter/specialty :allied-health-encounter/licenseExpiry :allied-health-encounter/activeStatus])
+    (:invariant "A practitioner credential must be active and unexpired before any session can be assigned to them.")
+    (:meaning "validator"))
+
+  (class :allied-health-encounter/RegulatoryAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:allied-health-encounter/DomainGovernedArtifact])
+    (:primary-key :allied-health-encounter/entityId)
+    (:required [:allied-health-encounter/entityId :allied-health-encounter/assessmentDate :allied-health-encounter/complianceScore :allied-health-encounter/findingsSummary :allied-health-encounter/remediationRequired :allied-health-encounter/isicCode])
+    (:invariant "No encounter intake may proceed to treatment phase unless consentObtained is true.")
+    (:meaning "gate"))
+
+  (class :allied-health-encounter/TreatmentSession
+    (:extends [:kotoba/Resource])
+    (:implements [:allied-health-encounter/DomainGovernedArtifact])
+    (:primary-key :allied-health-encounter/entityId)
+    (:required [:allied-health-encounter/entityId :allied-health-encounter/sessionStart :allied-health-encounter/sessionEnd :allied-health-encounter/durationMinutes :allied-health-encounter/therapistRef :allied-health-encounter/outcomeNotes])
+    (:invariant "Service delivery phases must be completed in ascending phaseOrder; no phase may be active until all prior phases are completed.")
+    (:meaning "sequencer"))
+
+  (class :allied-health-encounter/ServiceDeliveryPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:allied-health-encounter/DomainGovernedArtifact])
+    (:primary-key :allied-health-encounter/entityId)
+    (:required [:allied-health-encounter/entityId :allied-health-encounter/phaseName :allied-health-encounter/phaseOrder :allied-health-encounter/phaseStatus :allied-health-encounter/startedAt :allied-health-encounter/completedAt])
+    (:invariant "Governance ledger entries are append-only; once written, the immutable flag is true and no modification is permitted.")
+    (:meaning "audit"))
+
+  (class :allied-health-encounter/GovernanceLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:allied-health-encounter/DomainGovernedArtifact])
+    (:primary-key :allied-health-encounter/entityId)
+    (:required [:allied-health-encounter/entityId :allied-health-encounter/actionType :allied-health-encounter/actorId :allied-health-encounter/occurredAt :allied-health-encounter/decisionRationale :allied-health-encounter/immutable])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable audit-ledger entry recording a governance action or decision within the allied-health service pipeline."))
+
+  (relation :allied-health-encounter/encounterHasSession
+    (:from :allied-health-encounter/EncounterIntake)
+    (:to :allied-health-encounter/TreatmentSession)
+    (:foreign-key :allied-health-encounter/entityId))
+
+  (relation :allied-health-encounter/sessionDeliveredBy
+    (:from :allied-health-encounter/TreatmentSession)
+    (:to :allied-health-encounter/PractitionerCredential)
+    (:foreign-key :allied-health-encounter/entityId))
+
+  (relation :allied-health-encounter/encounterInPhase
+    (:from :allied-health-encounter/EncounterIntake)
+    (:to :allied-health-encounter/ServiceDeliveryPhase)
+    (:foreign-key :allied-health-encounter/entityId))
+
+  (relation :allied-health-encounter/phaseAssessedBy
+    (:from :allied-health-encounter/ServiceDeliveryPhase)
+    (:to :allied-health-encounter/RegulatoryAssessment)
+    (:foreign-key :allied-health-encounter/entityId))
+
+  (relation :allied-health-encounter/assessmentLedgerEntry
+    (:from :allied-health-encounter/RegulatoryAssessment)
+    (:to :allied-health-encounter/GovernanceLedgerEntry)
+    (:foreign-key :allied-health-encounter/entityId))
+
+  (action :allied-health-encounter/register-encounter-intake
+    (:target :allied-health-encounter/EncounterIntake)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new encounter intake record with patient reference, chief complaint, and consent verification."))
+
+  (action :allied-health-encounter/verify-practitioner-credential
+    (:target :allied-health-encounter/PractitionerCredential)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Validate a practitioner's license status and expiry against regulatory requirements."))
+
+  (action :allied-health-encounter/conduct-regulatory-assessment
+    (:target :allied-health-encounter/RegulatoryAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Perform a compliance assessment of allied-health service delivery against ISIC 8690 standards."))
+
+  (action :allied-health-encounter/record-treatment-session
+    (:target :allied-health-encounter/TreatmentSession)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log a completed treatment session with duration, therapist reference, and outcome notes."))
+
+  (action :allied-health-encounter/advance-service-delivery-phase
+    (:target :allied-health-encounter/ServiceDeliveryPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transition a service delivery phase from pending to active or completed status."))
+
+  (action :allied-health-encounter/append-governance-ledger-entry
+    (:target :allied-health-encounter/GovernanceLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record an immutable audit entry for a governance decision or action within the pipeline."))
+
+)
