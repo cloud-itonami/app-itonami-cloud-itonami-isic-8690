@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { EncounterIntake } from './EncounterIntake.js';
-import type { RegulatoryAssessment } from './RegulatoryAssessment.js';
+import type { Isic8690SchemeEntry } from './Isic8690SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ServiceDeliveryPhase {
+export namespace Isic8690Receipt {
   export type PropertyKeys =
-    | 'completedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'phaseName'
-    | 'phaseOrder'
-    | 'phaseStatus'
-    | 'startedAt'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly assessments: RegulatoryAssessment.ObjectSet;
-    readonly parentEncounter: $SingleLinkAccessor<EncounterIntake>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic8690SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompletedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly completedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,12 +58,6 @@ export namespace ServiceDeliveryPhase {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -76,27 +70,39 @@ export namespace ServiceDeliveryPhase {
     /**
      *   property status: active
      *
-     *   display name: 'PhaseName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly phaseName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseOrder'
+     *   display name: 'ReceiptId'
      */
-    readonly phaseOrder: $PropType['integer'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'PhaseStatus'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly phaseStatus: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'RootCid'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,38 +115,44 @@ export namespace ServiceDeliveryPhase {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ServiceDeliveryPhase, ServiceDeliveryPhase.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic8690Receipt, Isic8690Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ServiceDeliveryPhase.Props = keyof ServiceDeliveryPhase.Props,
-  > = $Osdk.Instance<ServiceDeliveryPhase, OPTIONS, K>;
+    K extends keyof Isic8690Receipt.Props = keyof Isic8690Receipt.Props,
+  > = $Osdk.Instance<Isic8690Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ServiceDeliveryPhase.Props = keyof ServiceDeliveryPhase.Props,
+    K extends keyof Isic8690Receipt.Props = keyof Isic8690Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ServiceDeliveryPhase extends $ObjectTypeDefinition {
+export interface Isic8690Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ServiceDeliveryPhase';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic8690Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ServiceDeliveryPhase.ObjectSet;
-    props: ServiceDeliveryPhase.Props;
-    linksType: ServiceDeliveryPhase.Links;
-    strictProps: ServiceDeliveryPhase.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ServiceDeliveryPhase';
-    description: 'A phase within the allied-health service delivery pipeline, tracking progression through intake, assessment, and treatment stages.';
-    displayName: 'Service Delivery Phase';
+    objectSet: Isic8690Receipt.ObjectSet;
+    props: Isic8690Receipt.Props;
+    linksType: Isic8690Receipt.Links;
+    strictProps: Isic8690Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic8690Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-8690.';
+    displayName: 'ISIC-8690 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,24 @@ export interface ServiceDeliveryPhase extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assessments: $ObjectMetadata.Link<RegulatoryAssessment, true>;
-      parentEncounter: $ObjectMetadata.Link<EncounterIntake, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic8690SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CompletedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,12 +193,6 @@ export interface ServiceDeliveryPhase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -200,27 +205,39 @@ export interface ServiceDeliveryPhase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PhaseName'
+       *   display name: 'OntologyVerificationState'
        */
-      phaseName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseOrder'
+       *   display name: 'ReceiptId'
        */
-      phaseOrder: $PropertyDef<'integer', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseStatus'
+       *   display name: 'RepositoryAnchorId'
        */
-      phaseStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'RootCid'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,22 +250,28 @@ export interface ServiceDeliveryPhase extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ServiceDeliveryPhase';
+    rid: 'ri.Isic8690Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ServiceDeliveryPhase = {
+export const Isic8690Receipt = {
   type: 'object',
-  apiName: 'ServiceDeliveryPhase',
+  apiName: 'Isic8690Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ServiceDeliveryPhase',
+    rid: 'ri.Isic8690Receipt',
   },
-} satisfies ServiceDeliveryPhase & { internalDoNotUseMetadata: { rid: string } } as ServiceDeliveryPhase;
+} satisfies Isic8690Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic8690Receipt;

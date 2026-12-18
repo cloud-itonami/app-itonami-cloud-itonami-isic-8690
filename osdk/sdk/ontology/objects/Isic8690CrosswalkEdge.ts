@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TreatmentSession } from './TreatmentSession.js';
-import type { ServiceDeliveryPhase } from './ServiceDeliveryPhase.js';
+import type { Isic8690ConceptNode } from './Isic8690ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,39 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace EncounterIntake {
+export namespace Isic8690CrosswalkEdge {
   export type PropertyKeys =
-    | 'chiefComplaint'
-    | 'consentObtained'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'intakeTimestamp'
-    | 'patientRef'
-    | 'triageLevel'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly phases: ServiceDeliveryPhase.ObjectSet;
-    readonly treatmentSessions: TreatmentSession.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic8690ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ChiefComplaint'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly chiefComplaint: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ConsentObtained'
+     *   display name: 'ConceptNodeId'
      */
-    readonly consentObtained: $PropType['boolean'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,15 +58,15 @@ export namespace EncounterIntake {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -82,21 +82,33 @@ export namespace EncounterIntake {
     /**
      *   property status: active
      *
-     *   display name: 'IntakeTimestamp'
+     *   display name: 'MappingRelation'
      */
-    readonly intakeTimestamp: $PropType['timestamp'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PatientRef'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly patientRef: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TriageLevel'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly triageLevel: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace EncounterIntake {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<EncounterIntake, EncounterIntake.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic8690CrosswalkEdge, Isic8690CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EncounterIntake.Props = keyof EncounterIntake.Props,
-  > = $Osdk.Instance<EncounterIntake, OPTIONS, K>;
+    K extends keyof Isic8690CrosswalkEdge.Props = keyof Isic8690CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic8690CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EncounterIntake.Props = keyof EncounterIntake.Props,
+    K extends keyof Isic8690CrosswalkEdge.Props = keyof Isic8690CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface EncounterIntake extends $ObjectTypeDefinition {
+export interface Isic8690CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'EncounterIntake';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic8690CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: EncounterIntake.ObjectSet;
-    props: EncounterIntake.Props;
-    linksType: EncounterIntake.Links;
-    strictProps: EncounterIntake.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'EncounterIntake';
-    description: 'A patient encounter record capturing intake details for an allied-health service session.';
-    displayName: 'Encounter Intake';
+    objectSet: Isic8690CrosswalkEdge.ObjectSet;
+    props: Isic8690CrosswalkEdge.Props;
+    linksType: Isic8690CrosswalkEdge.Links;
+    strictProps: Isic8690CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic8690CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-8690 concepts to external registries.';
+    displayName: 'ISIC-8690 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,31 +160,30 @@ export interface EncounterIntake extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      phases: $ObjectMetadata.Link<ServiceDeliveryPhase, true>;
-      treatmentSessions: $ObjectMetadata.Link<TreatmentSession, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic8690ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ChiefComplaint'
+       *   display name: 'CanonicalTargetId'
        */
-      chiefComplaint: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ConsentObtained'
+       *   display name: 'ConceptNodeId'
        */
-      consentObtained: $PropertyDef<'boolean', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,15 +193,15 @@ export interface EncounterIntake extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,21 +217,33 @@ export interface EncounterIntake extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IntakeTimestamp'
+       *   display name: 'MappingRelation'
        */
-      intakeTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PatientRef'
+       *   display name: 'OntologyVerificationState'
        */
-      patientRef: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TriageLevel'
+       *   display name: 'RepositoryAnchorId'
        */
-      triageLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface EncounterIntake extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.EncounterIntake';
+    rid: 'ri.Isic8690CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const EncounterIntake = {
+export const Isic8690CrosswalkEdge = {
   type: 'object',
-  apiName: 'EncounterIntake',
+  apiName: 'Isic8690CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.EncounterIntake',
+    rid: 'ri.Isic8690CrosswalkEdge',
   },
-} satisfies EncounterIntake & { internalDoNotUseMetadata: { rid: string } } as EncounterIntake;
+} satisfies Isic8690CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic8690CrosswalkEdge;
